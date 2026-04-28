@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>GMAO – Maintenance | Verescence MES</title>
+    <meta name="description" content="Portail GMAO Verescence MES – SAP BTP Fiori Launchpad"/>
+    <script id="sap-ui-bootstrap"
+        src="https://ui5.sap.com/1.120/resources/sap-ui-core.js"
+        data-sap-ui-theme="sap_horizon"
+        data-sap-ui-libs="sap.m,sap.ui.core,sap.ui.layout"
+        data-sap-ui-compatVersion="edge"
+        data-sap-ui-async="true">
+    </script>
+    <script>
+    sap.ui.getCore().attachInit(function () {
+        "use strict";
+
+        // ── Create 4 GenericTiles ───────────────────────────────────────
+        function makeTile(sHeader, sSubheader, sIcon, sStateText, sStateColor, sUrl) {
+            return new sap.m.GenericTile({
+                header: sHeader,
+                subheader: sSubheader,
+                tileContent: new sap.m.TileContent({
+                    content: new sap.m.ImageContent({ src: sIcon })
+                }),
+                press: function () { window.location.href = sUrl; }
+            }).addStyleClass("sapUiSmallMargin");
+        }
+
+        var oTile1 = makeTile(
+            "OT à Posteriori",
+            "Créer & Clôturer un OT rétroactivement",
+            "sap-icon://history",
+            "Superviseur", "Good",
+            "../gmao-ot-posteriori/index.html"
+        );
+        var oTile2 = makeTile(
+            "Création d'un Avis",
+            "Déclarer une anomalie ou besoin de maintenance",
+            "sap-icon://bell",
+            "Opérateur", "Good",
+            "../gmao-creation-avis/index.html"
+        );
+        var oTile3 = makeTile(
+            "Acceptation / Refus Avis",
+            "Valider ou rejeter les avis en attente",
+            "sap-icon://task",
+            "Superviseur", "Critical",
+            "../gmao-acceptation-avis/index.html"
+        );
+        var oTile4 = makeTile(
+            "Affichage / Modification OT",
+            "Démarrer, suspendre ou terminer un OT",
+            "sap-icon://work-history",
+            "Technicien", "Error",
+            "../gmao-affichage-ot/index.html"
+        );
+
+        // ── Header Bar ─────────────────────────────────────────────────
+        var oHeaderBar = new sap.m.Bar({
+            contentLeft: [
+                new sap.m.Title({ text: "Verescence MES", level: "H4", titleStyle: "H5" })
+            ],
+            contentMiddle: [
+                new sap.m.Title({ text: "GMAO – Portail Maintenance", level: "H2", titleStyle: "H4" })
+            ],
+            contentRight: [
+                new sap.m.ObjectStatus({ title: "Site", text: "MSLB", state: "Information" }),
+                new sap.m.Avatar({ initials: "MS", displaySize: "XS" }).addStyleClass("sapUiSmallMarginBegin")
+            ]
+        });
+
+        // ── Tile Group Title ────────────────────────────────────────────
+        var oGroupTitle = new sap.m.Title({
+            text: "GMAO – Maintenance",
+            level: "H3",
+            titleStyle: "H5"
+        }).addStyleClass("sapUiMediumMarginTop sapUiSmallMarginBegin sapUiSmallMarginEnd");
+
+        // ── Separator ──────────────────────────────────────────────────
+        var oSeparator = new sap.m.Text({
+            text: "Sélectionnez une fonction de maintenance :",
+            textAlign: "Left"
+        }).addStyleClass("sapUiSmallMarginBegin sapUiTinyMarginBottom");
+
+        // ── Tile FlexBox ───────────────────────────────────────────────
+        var oTileBox = new sap.m.FlexBox({
+            wrap: "Wrap",
+            justifyContent: "Start",
+            alignItems: "Start",
+            items: [oTile1, oTile2, oTile3, oTile4]
+        }).addStyleClass("sapUiSmallMarginBegin sapUiSmallMarginEnd");
+
+        // ── Footer ─────────────────────────────────────────────────────
+        var oFooter = new sap.m.Text({
+            text: "Verescence MES GMAO v1.0 | SAP BTP Fiori | Plant: MSLB",
+            textAlign: "Center"
+        }).addStyleClass("sapUiMediumMarginTop sapUiSmallText sapUiSmallMarginBottom");
+
+        // ── Page ───────────────────────────────────────────────────────
+        var oPage = new sap.m.Page({
+            showHeader: false,
+            customHeader: oHeaderBar,
+            content: [
+                oGroupTitle,
+                new sap.m.Text({ text: "Site: MSLB — Utilisateur: SUPERVISEUR01" }).addStyleClass("sapUiSmallMarginBegin sapUiTinyMarginBottom"),
+                new sap.m.MessageStrip({
+                    text: "Bienvenue sur le portail GMAO Verescence MES. Sélectionnez une tuile pour accéder à la fonction souhaitée.",
+                    type: "Information",
+                    showIcon: true,
+                    showCloseButton: true
+                }).addStyleClass("sapUiSmallMarginBegin sapUiSmallMarginEnd sapUiTinyMarginTop sapUiSmallMarginBottom"),
+                oTileBox,
+                oFooter
+            ]
+        });
+
+        var oApp = new sap.m.App({ pages: [oPage] });
+        var oShell = new sap.m.Shell({
+            title: "Verescence MES",
+            appWidthLimited: false,
+            app: oApp
+        });
+
+        oShell.placeAt("content");
+    });
+    </script>
+</head>
+<body class="sapUiBody" id="content"></body>
+</html>

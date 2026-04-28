@@ -1,0 +1,37 @@
+{
+    "_version": "1.58.0",
+    "sap.app": {
+        "id": "gmao.otposteriori",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "title": "Création OT à Posteriori",
+        "description": "GMAO – Créer un OT et un Avis Clôturés rétroactivement",
+        "applicationVersion": { "version": "1.0.0" }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "deviceTypes": { "desktop": true, "tablet": true, "phone": false }
+    },
+    "sap.ui5": {
+        "rootView": {
+            "viewName": "gmao.otposteriori.view.Main",
+            "type": "XML",
+            "id": "appView"
+        },
+        "dependencies": {
+            "minUI5Version": "1.120.0",
+            "libs": {
+                "sap.m": {},
+                "sap.ui.layout": {},
+                "sap.f": {},
+                "sap.ui.core": {}
+            }
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": { "bundleName": "gmao.otposteriori.i18n.i18n" }
+            }
+        }
+    }
+}

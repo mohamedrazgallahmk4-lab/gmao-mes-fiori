@@ -1,0 +1,32 @@
+{
+    "_version": "1.58.0",
+    "sap.app": {
+        "id": "gmao.acceptationavis",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "title": "Acceptation / Refus d'un Avis",
+        "description": "GMAO – Validation ou rejet des notifications de maintenance",
+        "applicationVersion": { "version": "1.0.0" }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "deviceTypes": { "desktop": true, "tablet": true, "phone": false }
+    },
+    "sap.ui5": {
+        "rootView": {
+            "viewName": "gmao.acceptationavis.view.Main",
+            "type": "XML",
+            "id": "appView"
+        },
+        "dependencies": {
+            "minUI5Version": "1.120.0",
+            "libs": { "sap.m": {}, "sap.ui.layout": {}, "sap.ui.core": {} }
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": { "bundleName": "gmao.acceptationavis.i18n.i18n" }
+            }
+        }
+    }
+}

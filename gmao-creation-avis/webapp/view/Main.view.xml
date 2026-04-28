@@ -1,0 +1,151 @@
+<mvc:View
+    controllerName="gmao.creationavis.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+
+    <App id="appCreationAvis">
+
+    <Page id="pageCreationAvis"
+        title="Création d'un Avis"
+        showNavButton="true"
+        navButtonPress="onNavBack"
+        busy="{/busy}"
+        busyIndicatorDelay="0">
+
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Button icon="sap-icon://home" press="onNavBack" tooltip="Retour au portail"/>
+                </contentLeft>
+                <contentMiddle>
+                    <Title text="Création d'un Avis de Maintenance" level="H2" titleStyle="H4"/>
+                </contentMiddle>
+                <contentRight>
+                    <ObjectStatus title="Site"  text="{/site}" state="Information" icon="sap-icon://map"/>
+                    <ObjectStatus title="Opérateur" text="{/currentUser}" state="None" icon="sap-icon://employee" class="sapUiSmallMarginBegin"/>
+                </contentRight>
+            </Bar>
+        </customHeader>
+
+        <content>
+            <MessageStrip
+                text="Signalez une anomalie ou un besoin de maintenance. Votre demande sera transmise au superviseur pour validation."
+                type="Information"
+                showIcon="true"
+                class="sapUiSmallMargin"/>
+
+            <f:SimpleForm
+                id="avisForm"
+                layout="ResponsiveGridLayout"
+                labelSpanXL="3" labelSpanL="3" labelSpanM="4" labelSpanS="12"
+                adjustLabelSpan="false"
+                columnsXL="1" columnsL="1" columnsM="1"
+                editable="true"
+                class="sapUiSmallMargin">
+
+                <f:title>
+                    <core:Title text="Informations de la Demande" icon="sap-icon://bell"/>
+                </f:title>
+
+                <f:content>
+                    <!-- Site -->
+                    <Label text="Site"/>
+                    <ObjectStatus text="{/site}" state="Information" icon="sap-icon://map"/>
+
+                    <!-- Équipement -->
+                    <Label text="Équipement" required="true" labelFor="avisEquipInput"/>
+                    <HBox alignItems="Center">
+                        <Input id="avisEquipInput"
+                            value="{/equipDesc}"
+                            placeholder="Saisir ou rechercher l'équipement concerné..."
+                            width="calc(100% - 44px)"
+                            valueState="{/equipValueState}"
+                            valueStateText="L'équipement est obligatoire"/>
+                        <Button id="avisEquipVHBtn"
+                            icon="sap-icon://value-help"
+                            press="onEquipmentValueHelp"
+                            tooltip="Rechercher un équipement"
+                            type="Default"/>
+                    </HBox>
+
+                    <!-- Date/Heure (read-only) -->
+                    <Label text="Date / Heure de Déclaration"/>
+                    <HBox alignItems="Center">
+                        <Input id="systemDateTime"
+                            value="{/systemDateTime}"
+                            editable="false"
+                            width="100%"/>
+                    </HBox>
+
+                    <!-- Arrêt Machine -->
+                    <Label text="Arrêt Machine"/>
+                    <CheckBox id="avisArretCheck"
+                        selected="{/arretMachine}"
+                        select="onArretMachineChange"
+                        text="La machine est arrêtée / hors production"/>
+
+                    <!-- Type d'Avis -->
+                    <Label text="Type d'Avis" required="true" labelFor="avisTypeSelect"/>
+                    <Select id="avisTypeSelect"
+                        selectedKey="{/selectedAvisType}"
+                        width="100%"
+                        forceSelection="false">
+                        <items>
+                            <core:Item key="C1" text="Maintenance Corrective"/>
+                            <core:Item key="ZT" text="Maintenance Préventive"/>
+                            <core:Item key="ZA" text="Amélioration"/>
+                        </items>
+                    </Select>
+
+                    <!-- Description Panne -->
+                    <Label text="Description Panne" required="true" labelFor="avisDescInput"/>
+                    <Input id="avisDescInput"
+                        value="{/description}"
+                        placeholder="Décrivez brièvement la panne ou le besoin observé..."
+                        width="100%"
+                        maxLength="40"
+                        valueState="{/descValueState}"
+                        valueStateText="La description est obligatoire"/>
+
+                    <!-- Texte Long -->
+                    <Label text="Texte Long (optionnel)" labelFor="avisLongText"/>
+                    <TextArea id="avisLongText"
+                        value="{/longText}"
+                        placeholder="Détaillez la situation : conditions, observations, historique récent..."
+                        rows="5"
+                        growing="true"
+                        width="100%"/>
+                </f:content>
+            </f:SimpleForm>
+
+            <!-- Priority info (not editable) -->
+            <HBox class="sapUiSmallMargin" alignItems="Center">
+                <core:Icon src="sap-icon://warning" color="var(--sapCriticalColor)" size="1rem"/>
+                <Text text=" Priorité automatique : 1 – Immédiat (non modifiable)" class="sapUiSmallMarginBegin"/>
+            </HBox>
+        </content>
+
+        <footer>
+            <OverflowToolbar>
+                <ToolbarSpacer/>
+                <Button id="avisAnnulerBtn"
+                    text="Annuler"
+                    type="Default"
+                    icon="sap-icon://decline"
+                    press="onAnnuler"/>
+                <Button id="creerAvisBtn"
+                    text="Créer Avis"
+                    type="Emphasized"
+                    icon="sap-icon://bell"
+                    press="onCreerAvis"/>
+                <ToolbarSpacer/>
+            </OverflowToolbar>
+        </footer>
+    </Page>
+
+    </App>
+
+</mvc:View>

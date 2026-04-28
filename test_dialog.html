@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Test</title>
+    <script src="https://ui5.sap.com/resources/sap-ui-core.js" id="sap-ui-bootstrap" data-sap-ui-theme="sap_belize" data-sap-ui-libs="sap.m"></script>
+    <script>
+        sap.ui.getCore().attachInit(function() {
+            sap.ui.require(["sap/m/MessageBox", "sap/m/MessageToast", "sap/ui/model/json/JSONModel", "sap/m/Table", "sap/m/Dialog", "sap/m/ColumnListItem", "sap/m/Column", "sap/m/Label", "sap/m/Text", "sap/m/Button"], function(MessageBox, MessageToast, JSONModel, Table, Dialog, ColumnListItem, Column, Label, Text, Button) {
+                var btn = new Button({
+                    text: "Test Error",
+                    press: function() {
+                        try {
+                            MessageBox.confirm("Annuler la saisie ? Les données seront perdues.", {
+                                onClose: function (sAction) {
+                                    if (sAction === MessageBox.Action.OK) { MessageToast.show("OK clicked"); }
+                                }
+                            });
+                        } catch(e) {
+                            alert(e.message);
+                        }
+                    }
+                });
+                var btn2 = new Button({
+                    text: "Test Table",
+                    press: function() {
+                        var oTable = new Table({
+                            mode: "None",
+                            columns: [new Column({header: new Label({text: "Col"})})],
+                            items: {
+                                path: "vhModel>/items",
+                                template: new ColumnListItem({
+                                    type: "Active",
+                                    cells: [new Text({text: "{vhModel>EqDesc}"})]
+                                })
+                            },
+                            itemPress: function(oEvent) {
+                                var oItem = oEvent.getParameter("listItem");
+                                if (oItem) {
+                                    var ctx = oItem.getBindingContext("vhModel");
+                                    MessageToast.show("Pressed: " + ctx.getObject().EqDesc);
+                                }
+                            }
+                        });
+                        var oModel = new JSONModel({items: [{EqDesc: "Test Eq"}]});
+                        oTable.setModel(oModel, "vhModel");
+                        var oDialog = new Dialog({
+                            content: [oTable]
+                        });
+                        oDialog.open();
+                    }
+                });
+                btn.placeAt("content");
+                btn2.placeAt("content");
+            });
+        });
+    </script>
+</head>
+<body class="sapUiBody" id="content"></body>
+</html>

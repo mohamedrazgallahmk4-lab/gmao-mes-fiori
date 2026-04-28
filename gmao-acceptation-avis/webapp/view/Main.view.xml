@@ -1,0 +1,143 @@
+<mvc:View
+    controllerName="gmao.acceptationavis.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+
+    <App id="appAcceptation">
+
+    <Page id="pageAcceptation"
+        title="Acceptation / Refus d'un Avis"
+        showNavButton="true"
+        navButtonPress="onNavBack"
+        busy="{/busy}"
+        busyIndicatorDelay="0">
+
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Button icon="sap-icon://home" press="onNavBack" tooltip="Retour au portail"/>
+                </contentLeft>
+                <contentMiddle>
+                    <Title text="Acceptation / Refus d'un Avis" level="H2" titleStyle="H4"/>
+                </contentMiddle>
+                <contentRight>
+                    <ObjectStatus title="Site" text="{/site}" state="Information" icon="sap-icon://map"/>
+                    <ObjectStatus id="refreshStatus"
+                        title="Actualisation"
+                        text="{= 'dans ' + ${/nextRefreshSec} + 's'}"
+                        state="None"
+                        icon="sap-icon://synchronize"
+                        class="sapUiSmallMarginBegin"/>
+                    <Button icon="sap-icon://synchronize"
+                        press="onManualRefresh"
+                        tooltip="Actualiser maintenant"
+                        type="Default"
+                        class="sapUiSmallMarginBegin"/>
+                </contentRight>
+            </Bar>
+        </customHeader>
+
+        <content>
+            <!-- Notifications Table -->
+            <Table id="notifTable"
+                items="{/notifications}"
+                selectionChange="onNotificationSelect"
+                mode="SingleSelectLeft"
+                growing="true"
+                growingThreshold="20"
+                noDataText="Aucun avis en attente"
+                class="sapUiSmallMarginBegin sapUiSmallMarginEnd">
+
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <Title text="Avis de Maintenance" level="H3" titleStyle="H5"/>
+                        <ToolbarSpacer/>
+                        <SearchField
+                            id="notifSearch"
+                            placeholder="Rechercher par équipement ou description..."
+                            search="onSearchNotif"
+                            width="280px"/>
+                    </OverflowToolbar>
+                </headerToolbar>
+
+                <columns>
+                    <Column width="130px"><Text text="Date"/></Column>
+                    <Column width="120px"><Text text="N° Avis"/></Column>
+                    <Column><Text text="Poste Technique"/></Column>
+                    <Column><Text text="Équipement"/></Column>
+                    <Column width="110px"><Text text="Demandeur"/></Column>
+                    <Column width="120px" hAlign="Center"><Text text="Statut"/></Column>
+                    <Column width="120px"><Text text="N° OT"/></Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem vAlign="Middle">
+                        <cells>
+                            <Text text="{path:'CreatedAt', formatter:'.formatDate'}"/>
+                            <ObjectIdentifier title="{NotifNo}"
+                                text="{= ${Type} === 'C1' ? 'Corrective' : (${Type} === 'ZT' ? 'Préventive' : 'Amélioration')}"/>
+                            <Text text="{FuncLoc}"/>
+                            <ObjectIdentifier title="{EquipDesc}" text="{Equipment}"/>
+                            <Text text="{Requestor}"/>
+                            <ObjectStatus
+                                text="{MesStatus}"
+                                state="{path:'MesStatus', formatter:'.formatStatusState'}"/>
+                            <Text text="{= ${OTNumber} ? ${OTNumber} : '–'}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+
+            <!-- Selected notification detail -->
+            <Panel id="notifDetailPanel"
+                headerText="Descriptif de la Demande Sélectionnée"
+                visible="{= !!${/selectedNotification}}"
+                class="sapUiSmallMargin"
+                expandable="false">
+                <content>
+                    <f:SimpleForm
+                        layout="ResponsiveGridLayout"
+                        labelSpanXL="2" labelSpanL="2" labelSpanM="3" labelSpanS="12"
+                        columnsXL="1" columnsL="1" columnsM="1"
+                        editable="false">
+                        <f:content>
+                            <Label text="Description"/>
+                            <Text text="{/selectedNotification/Description}"/>
+                            <Label text="Texte Long"/>
+                            <Text text="{/selectedNotification/LongText}" wrapping="true"/>
+                        </f:content>
+                    </f:SimpleForm>
+                </content>
+            </Panel>
+        </content>
+
+        <footer>
+            <OverflowToolbar>
+                <Button id="commentRefusBtn"
+                    text="Commentaire Refus"
+                    icon="sap-icon://comment"
+                    press="onViewRefusalComment"
+                    enabled="{= !!(${/selectedNotification}) &amp;&amp; ${/selectedNotification/MesStatus} === 'Refusée'}"/>
+                <ToolbarSpacer/>
+                <Button id="refuserBtn"
+                    text="Refuser Demande"
+                    type="Reject"
+                    icon="sap-icon://decline"
+                    press="onRefuserDemande"
+                    enabled="{= !!(${/selectedNotification}) &amp;&amp; ${/selectedNotification/MesStatus} === 'Emis'}"/>
+                <Button id="approuverBtn"
+                    text="Approuver Demande"
+                    type="Accept"
+                    icon="sap-icon://accept"
+                    press="onApprouverDemande"
+                    enabled="{= !!(${/selectedNotification}) &amp;&amp; ${/selectedNotification/MesStatus} === 'Emis'}"/>
+            </OverflowToolbar>
+        </footer>
+    </Page>
+
+    </App>
+
+</mvc:View>

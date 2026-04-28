@@ -1,0 +1,32 @@
+{
+    "_version": "1.58.0",
+    "sap.app": {
+        "id": "gmao.affichageot",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "title": "Affichage / Modification OT",
+        "description": "GMAO – Gestion des Ordres de Travail par le technicien",
+        "applicationVersion": { "version": "1.0.0" }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "deviceTypes": { "desktop": true, "tablet": true, "phone": false }
+    },
+    "sap.ui5": {
+        "rootView": {
+            "viewName": "gmao.affichageot.view.Main",
+            "type": "XML",
+            "id": "appView"
+        },
+        "dependencies": {
+            "minUI5Version": "1.120.0",
+            "libs": { "sap.m": {}, "sap.ui.layout": {}, "sap.ui.core": {} }
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": { "bundleName": "gmao.affichageot.i18n.i18n" }
+            }
+        }
+    }
+}
